@@ -1,0 +1,4 @@
+In terminal:
+    uvicorn main:app --reload --port 8000
+In new terminal window:
+    ngrok http 8000

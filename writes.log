@@ -1,0 +1,840 @@
+[2025-12-10T01:44:55.015614] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS TestWrite(id INTEGER PRIMARY KEY, name TEXT) ERROR=None
+[2025-12-10T02:58:52.794586] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS test_table (id INTEGER PRIMARY KEY, name TEXT); ERROR=None
+[2025-12-10T03:05:04.014764] STATUS=FAILURE SQL=INSERT INTO Maste28 (id, name, description) VALUES (1, 'API Test Entry', 'This is a test write operation to verify connectivity to the spissus-devon-nonideologically.ngrok-free.dev API.') ERROR=(sqlite3.OperationalError) no such table: Maste28
+[SQL: INSERT INTO Maste28 (id, name, description) VALUES (1, 'API Test Entry', 'This is a test write operation to verify connectivity to the spissus-devon-nonideologically.ngrok-free.dev API.')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T03:06:35.724074] STATUS=FAILURE SQL=INSERT INTO test_table (test) VALUES ('Hello from yourGPT'); ERROR=(sqlite3.OperationalError) table test_table has no column named test
+[SQL: INSERT INTO test_table (test) VALUES ('Hello from yourGPT');]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T03:08:08.444050] STATUS=FAILURE SQL=INSERT INTO test_table (test) VALUES ('Hello from yourGPT'); ERROR=(sqlite3.OperationalError) no such table: test_table
+[SQL: INSERT INTO test_table (test) VALUES ('Hello from yourGPT');]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T03:08:34.601060] STATUS=SUCCESS SQL=CREATE TABLE test_table (id INTEGER PRIMARY KEY AUTOINCREMENT, test TEXT); ERROR=None
+[2025-12-10T03:08:54.270347] STATUS=SUCCESS SQL=INSERT INTO test_table (test) VALUES ('Hello from yourGPT'); ERROR=None
+[2025-12-10T03:13:23.320891] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS HPESolutions (
+    solution_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    solution_name TEXT NOT NULL,
+    vendor TEXT NOT NULL,
+    description TEXT,
+    solution_category TEXT
+); ERROR=None
+[2025-12-10T03:13:29.263023] STATUS=SUCCESS SQL=INSERT INTO HPESolutions (solution_name, vendor, description, solution_category) VALUES
+('HPE GreenLake', 'HPE', 'Edge-to-cloud hybrid‑cloud platform offering consumption-based infrastructure and unified hybrid workload management.', 'Cloud‑as‑a‑Service / Hybrid Cloud'),
+('HPE ProLiant Servers', 'HPE', 'Industry-standard x86 servers for on-premises compute foundation in hybrid IT environments.', 'Compute / Server Infrastructure'),
+('HPE Synergy', 'HPE', 'Composable infrastructure platform combining compute, storage and networking for flexible hybrid workloads.', 'Compute / Converged Infrastructure'),
+('HPE OneView', 'HPE', 'Infrastructure management software for lifecycle management, configuration and orchestration of servers, storage, and networking.', 'Software / Infrastructure Management'),
+('HPE Compute Ops Management', 'HPE', 'Cloud-enabled management suite for distributed compute environments, offering hybrid resource and operations management.', 'Software / Ops Management'),
+('HPE Alletra Storage', 'HPE', 'Enterprise storage platform delivering scalable storage across hybrid cloud for block, file, and unified workloads.', 'Storage / Data Infrastructure'),
+('HPE Aruba Networking', 'HPE', 'Wired/wireless/SD-WAN networking infrastructure delivering enterprise connectivity and edge-to-cloud networking capabilities.', 'Networking / Connectivity'),
+('HPE Aruba Networking Central', 'HPE', 'Cloud-managed network solution with unified network management, SD-WAN and edge-to-cloud network services.', 'Networking / Network-as-Service'),
+('HPE Zerto Software', 'HPE', 'Data protection and disaster-recovery solution for hybrid and multi-cloud environments supporting business continuity.', 'Data Protection / DR & Backup'),
+('HPE Ezmeral Software Platform', 'HPE', 'Software platform for data analytics, container orchestration and hybrid data management across cloud/edge.', 'Software / Data & Analytics'),
+('HPE Private Cloud AI / HPC Solutions', 'HPE', 'High-performance compute and AI-ready infrastructure solutions for data-intensive workloads, supporting hybrid-cloud and edge-to-cloud scale.', 'HPC & AI / High-Performance Compute'),
+('HPE Edge / Edge Compute Solutions', 'HPE', 'Edge computing solutions enabling distributed data processing and hybrid/edge cloud deployments.', 'Edge / Distributed Cloud'); ERROR=None
+[2025-12-10T05:19:10.803811] STATUS=SUCCESS SQL=CREATE TABLE Master28_backup AS SELECT * FROM Master28; ERROR=None
+[2025-12-10T05:19:12.517249] STATUS=SUCCESS SQL=ALTER TABLE Master28 ADD COLUMN domain_id INTEGER; ERROR=None
+[2025-12-10T05:19:14.467163] STATUS=SUCCESS SQL=ALTER TABLE Master28 ADD COLUMN subdomain_id INTEGER; ERROR=None
+[2025-12-10T05:19:16.718320] STATUS=SUCCESS SQL=ALTER TABLE Master28 ADD COLUMN capability_id INTEGER; ERROR=None
+[2025-12-10T05:19:19.704014] STATUS=SUCCESS SQL=CREATE TABLE DomainIndex AS SELECT DISTINCT DomainName, ROW_NUMBER() OVER (ORDER BY DomainName) AS domain_id FROM Master28; ERROR=None
+[2025-12-10T05:19:21.435579] STATUS=SUCCESS SQL=CREATE TABLE SubDomainIndex AS SELECT DISTINCT SubDomainName, DomainName, ROW_NUMBER() OVER (PARTITION BY DomainName ORDER BY SubDomainName) AS subdomain_id FROM Master28; ERROR=None
+[2025-12-10T05:19:23.796168] STATUS=SUCCESS SQL=CREATE TABLE CapabilityIndex AS SELECT DISTINCT CapabilityName, SubDomainName, DomainName, ROW_NUMBER() OVER (PARTITION BY SubDomainName ORDER BY CapabilityName) AS capability_id FROM Master28; ERROR=None
+[2025-12-10T05:19:26.625133] STATUS=SUCCESS SQL=UPDATE Master28 SET domain_id = (SELECT domain_id FROM DomainIndex d WHERE d.DomainName = Master28.DomainName), subdomain_id = (SELECT subdomain_id FROM SubDomainIndex s WHERE s.SubDomainName = Master28.SubDomainName AND s.DomainName = Master28.DomainName), capability_id = (SELECT capability_id FROM CapabilityIndex c WHERE c.CapabilityName = Master28.CapabilityName AND c.SubDomainName = Master28.SubDomainName AND c.DomainName = Master28.DomainName); ERROR=None
+[2025-12-10T05:30:15.000372] STATUS=SUCCESS SQL=ALTER TABLE Master28 ADD COLUMN backlog_id INTEGER; ERROR=None
+[2025-12-10T05:30:18.126707] STATUS=FAILURE SQL=CREATE TABLE BacklogStoryIndex AS SELECT DISTINCT BacklogStoryTitle, ROW_NUMBER() OVER (ORDER BY BacklogStoryTitle) AS backlog_id FROM Master28 WHERE BacklogStoryTitle IS NOT NULL; ERROR=(sqlite3.OperationalError) no such column: BacklogStoryTitle
+[SQL: CREATE TABLE BacklogStoryIndex AS SELECT DISTINCT BacklogStoryTitle, ROW_NUMBER() OVER (ORDER BY BacklogStoryTitle) AS backlog_id FROM Master28 WHERE BacklogStoryTitle IS NOT NULL;]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T05:31:11.903534] STATUS=SUCCESS SQL=CREATE TABLE BacklogStoryIndex AS SELECT DISTINCT BacklogStory, ROW_NUMBER() OVER (ORDER BY BacklogStory) AS backlog_id FROM Master28 WHERE BacklogStory IS NOT NULL; ERROR=None
+[2025-12-10T05:31:15.356530] STATUS=SUCCESS SQL=UPDATE Master28 SET backlog_id = (SELECT backlog_id FROM BacklogStoryIndex b WHERE b.BacklogStory = Master28.BacklogStory); ERROR=None
+[2025-12-10T05:44:08.023570] STATUS=FAILURE SQL=CREATE TABLE CapabilityDetails (
+  detail_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  capability_id INTEGER NOT NULL,
+  level INTEGER NOT NULL,
+  capability_level TEXT,
+  features TEXT,
+  scoring_criteria TEXT,
+  FOREIGN KEY (capability_id) REFERENCES Capability(capability_id)
+); ERROR=(sqlite3.OperationalError) view CapabilityDetails already exists
+[SQL: CREATE TABLE CapabilityDetails (
+  detail_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  capability_id INTEGER NOT NULL,
+  level INTEGER NOT NULL,
+  capability_level TEXT,
+  features TEXT,
+  scoring_criteria TEXT,
+  FOREIGN KEY (capability_id) REFERENCES Capability(capability_id)
+);]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T05:53:50.497966] STATUS=SUCCESS SQL=CREATE TABLE CapabilityDetails (
+  detail_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  capability_id INTEGER NOT NULL,
+  level INTEGER NOT NULL,
+  capability_level TEXT,
+  features TEXT,
+  scoring_criteria TEXT,
+  FOREIGN KEY (capability_id) REFERENCES Capability(capability_id)
+); ERROR=None
+[2025-12-10T05:54:14.400241] STATUS=FAILURE SQL=INSERT INTO CapabilityDetails (capability_id, level, capability_level, features, scoring_criteria)
+SELECT capability_id, Level, CapabilityLevel, Features, ScoringCriteria FROM Master28 WHERE Level IS NOT NULL; ERROR=(sqlite3.OperationalError) no such table: main.Capability
+[SQL: INSERT INTO CapabilityDetails (capability_id, level, capability_level, features, scoring_criteria)
+SELECT capability_id, Level, CapabilityLevel, Features, ScoringCriteria FROM Master28 WHERE Level IS NOT NULL;]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T05:54:46.016690] STATUS=SUCCESS SQL=CREATE TABLE Capability (
+  capability_id INTEGER PRIMARY KEY,
+  capability_name TEXT NOT NULL,
+  subdomain_id INTEGER,
+  capability_description TEXT,
+  FOREIGN KEY (subdomain_id) REFERENCES SubDomain(subdomain_id)
+); ERROR=None
+[2025-12-10T05:55:07.951549] STATUS=FAILURE SQL=INSERT INTO Capability (capability_id, capability_name, subdomain_id)
+SELECT DISTINCT capability_id, CapabilityName, subdomain_id FROM Master28 WHERE CapabilityName IS NOT NULL; ERROR=(sqlite3.OperationalError) no such table: main.SubDomain
+[SQL: INSERT INTO Capability (capability_id, capability_name, subdomain_id)
+SELECT DISTINCT capability_id, CapabilityName, subdomain_id FROM Master28 WHERE CapabilityName IS NOT NULL;]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T06:00:40.038988] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS Domain (
+  domain_id INTEGER PRIMARY KEY,
+  domain_name TEXT UNIQUE NOT NULL
+); ERROR=None
+[2025-12-10T06:01:20.410183] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS SubDomain (
+  subdomain_id INTEGER PRIMARY KEY,
+  subdomain_name TEXT NOT NULL,
+  domain_id INTEGER NOT NULL,
+  FOREIGN KEY (domain_id) REFERENCES Domain(domain_id)
+); ERROR=None
+[2025-12-10T06:01:23.147772] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS Capability (
+  capability_id INTEGER PRIMARY KEY,
+  capability_name TEXT NOT NULL,
+  subdomain_id INTEGER,
+  capability_description TEXT,
+  FOREIGN KEY (subdomain_id) REFERENCES SubDomain(subdomain_id)
+); ERROR=None
+[2025-12-10T06:01:27.142024] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS CapabilityDetails (
+  detail_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  capability_id INTEGER NOT NULL,
+  level INTEGER NOT NULL,
+  capability_level TEXT,
+  features TEXT,
+  scoring_criteria TEXT,
+  FOREIGN KEY (capability_id) REFERENCES Capability(capability_id)
+); ERROR=None
+[2025-12-10T06:01:31.955238] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS Backlog (
+  backlog_id INTEGER PRIMARY KEY,
+  capability_id INTEGER NOT NULL,
+  level INTEGER,
+  backlog_story TEXT,
+  backlog_description TEXT,
+  implementation_activity TEXT,
+  FOREIGN KEY (capability_id) REFERENCES Capability(capability_id)
+); ERROR=None
+[2025-12-10T06:01:34.449771] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO Domain (domain_id, domain_name)
+SELECT DISTINCT domain_id, DomainName FROM Master28 WHERE DomainName IS NOT NULL; ERROR=None
+[2025-12-10T06:01:36.967069] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO SubDomain (subdomain_id, subdomain_name, domain_id)
+SELECT DISTINCT subdomain_id, SubDomainName, domain_id FROM Master28 WHERE SubDomainName IS NOT NULL; ERROR=None
+[2025-12-10T06:01:39.514383] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO Capability (capability_id, capability_name, subdomain_id)
+SELECT DISTINCT capability_id, CapabilityName, subdomain_id FROM Master28 WHERE CapabilityName IS NOT NULL; ERROR=None
+[2025-12-10T06:01:42.439236] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO CapabilityDetails (capability_id, level, capability_level, features, scoring_criteria)
+SELECT capability_id, Level, CapabilityLevel, Features, ScoringCriteria FROM Master28 WHERE Level IS NOT NULL; ERROR=None
+[2025-12-10T06:01:45.980681] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO Backlog (backlog_id, capability_id, level, backlog_story, backlog_description, implementation_activity)
+SELECT backlog_id, capability_id, Level, BacklogStory, BacklogDescription, ImplementationActivity FROM Master28 WHERE BacklogStory IS NOT NULL; ERROR=None
+[2025-12-10T06:02:36.827922] STATUS=SUCCESS SQL=CREATE VIEW IF NOT EXISTS vw_CapabilityHierarchy AS
+SELECT d.domain_name,
+       s.subdomain_name,
+       c.capability_name,
+       cd.level,
+       cd.capability_level,
+       cd.features,
+       cd.scoring_criteria
+FROM Domain d
+JOIN SubDomain s ON d.domain_id = s.domain_id
+JOIN Capability c ON s.subdomain_id = c.subdomain_id
+JOIN CapabilityDetails cd ON c.capability_id = cd.capability_id; ERROR=None
+[2025-12-10T06:02:47.218995] STATUS=SUCCESS SQL=CREATE VIEW IF NOT EXISTS vw_BacklogByCapability AS
+SELECT d.domain_name,
+       s.subdomain_name,
+       c.capability_name,
+       b.level,
+       b.backlog_story,
+       b.backlog_description,
+       b.implementation_activity
+FROM Domain d
+JOIN SubDomain s ON d.domain_id = s.domain_id
+JOIN Capability c ON s.subdomain_id = c.subdomain_id
+JOIN Backlog b ON c.capability_id = b.capability_id; ERROR=None
+[2025-12-10T06:12:14.729931] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS UseCase (
+  usecase_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  usecase_title TEXT NOT NULL,
+  usecase_description TEXT
+); ERROR=None
+[2025-12-10T06:12:20.155604] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS UseCaseCapabilities (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  usecase_id INTEGER NOT NULL,
+  domain_id INTEGER NOT NULL,
+  subdomain_id INTEGER,
+  capability_id INTEGER NOT NULL,
+  FOREIGN KEY (usecase_id) REFERENCES UseCase(usecase_id),
+  FOREIGN KEY (domain_id) REFERENCES Domain(domain_id),
+  FOREIGN KEY (subdomain_id) REFERENCES SubDomain(subdomain_id),
+  FOREIGN KEY (capability_id) REFERENCES Capability(capability_id)
+); ERROR=None
+[2025-12-10T06:12:47.621903] STATUS=SUCCESS SQL=INSERT INTO UseCase (usecase_title, usecase_description)
+VALUES ('Data Governance', 'Ensuring data accuracy, integrity, compliance, and secure access across domains.'); ERROR=None
+[2025-12-10T06:19:04.892549] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id)
+SELECT 1 AS usecase_id, d.domain_id, s.subdomain_id, c.capability_id
+FROM Capability c
+JOIN SubDomain s ON c.subdomain_id = s.subdomain_id
+JOIN Domain d ON s.domain_id = d.domain_id
+WHERE (
+    (d.domain_name = 'Strategy & Governance' AND (
+        c.capability_name LIKE '%Risk%' OR
+        c.capability_name LIKE '%KPIs%' OR
+        c.capability_name LIKE '%Metrics%' OR
+        c.capability_name LIKE '%Stewardship%' OR
+        c.capability_name LIKE '%Management%' OR
+        c.capability_name LIKE '%Compliance%' OR
+        c.capability_name LIKE '%Policy%' OR
+        c.capability_name LIKE '%Processes%' OR
+        c.capability_name LIKE '%Organizational%'))
+    OR
+    (d.domain_name = 'Security' AND (
+        c.capability_name LIKE '%Risk%' OR
+        c.capability_name LIKE '%Privacy%' OR
+        c.capability_name LIKE '%Protection%' OR
+        c.capability_name LIKE '%Continuity%' OR
+        c.capability_name LIKE '%Governance%' OR
+        c.capability_name LIKE '%Information Security%' OR
+        c.capability_name LIKE '%Service Mgmt%'))
+    OR
+    (d.domain_name = 'Data' AND (
+        c.capability_name LIKE '%Data%' OR
+        c.capability_name LIKE '%Quality%' OR
+        c.capability_name LIKE '%Strategy%' OR
+        c.capability_name LIKE '%Governance%' OR
+        c.capability_name LIKE '%Standards%' OR
+        c.capability_name LIKE '%Lifecycle%' OR
+        c.capability_name LIKE '%Stewardship%' OR
+        c.capability_name LIKE '%Access%' OR
+        c.capability_name LIKE '%Encryption%' OR
+        c.capability_name LIKE '%Compliance%' OR
+        c.capability_name LIKE '%Metadata%'))
+); ERROR=None
+[2025-12-10T06:26:57.008520] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO Domain (domain_name)
+SELECT DISTINCT DomainName FROM Master28 WHERE DomainName LIKE '%Data%'; ERROR=None
+[2025-12-10T06:27:00.705155] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO SubDomain (subdomain_name, domain_id)
+SELECT DISTINCT SubDomainName, (SELECT domain_id FROM Domain WHERE domain_name LIKE '%Data%')
+FROM Master28 WHERE DomainName LIKE '%Data%' AND SubDomainName IS NOT NULL; ERROR=None
+[2025-12-10T06:27:04.656646] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO Capability (capability_name, subdomain_id)
+SELECT DISTINCT CapabilityName, s.subdomain_id
+FROM Master28 m
+JOIN SubDomain s ON m.SubDomainName = s.subdomain_name
+JOIN Domain d ON s.domain_id = d.domain_id
+WHERE d.domain_name LIKE '%Data%' AND CapabilityName IS NOT NULL; ERROR=None
+[2025-12-10T06:27:09.607180] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id)
+SELECT 1 AS usecase_id, d.domain_id, s.subdomain_id, c.capability_id
+FROM Capability c
+JOIN SubDomain s ON c.subdomain_id = s.subdomain_id
+JOIN Domain d ON s.domain_id = d.domain_id
+WHERE d.domain_name LIKE '%Data%'
+AND (
+    c.capability_name LIKE '%Data Quality%' OR
+    c.capability_name LIKE '%Data Standards%' OR
+    c.capability_name LIKE '%Data Strategy%' OR
+    c.capability_name LIKE '%Data Governance%' OR
+    c.capability_name LIKE '%Stewardship%' OR
+    c.capability_name LIKE '%Access%' OR
+    c.capability_name LIKE '%Encryption%' OR
+    c.capability_name LIKE '%Metadata%' OR
+    c.capability_name LIKE '%Life Cycle%' OR
+    c.capability_name LIKE '%Regulatory%'
+); ERROR=None
+[2025-12-10T06:28:31.351422] STATUS=SUCCESS SQL=DELETE FROM UseCaseCapabilities
+WHERE id NOT IN (
+  SELECT MIN(id) 
+  FROM UseCaseCapabilities 
+  GROUP BY usecase_id, domain_id, subdomain_id, capability_id
+); ERROR=None
+[2025-12-10T06:29:15.505761] STATUS=SUCCESS SQL=CREATE VIEW IF NOT EXISTS vw_UseCaseCapabilityMap AS
+SELECT uc.usecase_title,
+       d.domain_name,
+       s.subdomain_name,
+       c.capability_name
+FROM UseCaseCapabilities ucc
+JOIN UseCase uc ON uc.usecase_id = ucc.usecase_id
+JOIN Domain d ON ucc.domain_id = d.domain_id
+LEFT JOIN SubDomain s ON ucc.subdomain_id = s.subdomain_id
+JOIN Capability c ON ucc.capability_id = c.capability_id
+ORDER BY uc.usecase_title, d.domain_name, s.subdomain_name, c.capability_name; ERROR=None
+[2025-12-10T07:15:47.120518] STATUS=SUCCESS SQL=CREATE TABLE IF NOT EXISTS UseCaseImportStaging (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  usecase_title TEXT,
+  domain_name TEXT,
+  subdomain_name TEXT,
+  capability_name TEXT,
+  strategic_element TEXT,
+  hpe_solution TEXT
+); ERROR=None
+[2025-12-10T07:45:08.521497] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO UseCase (usecase_title)
+SELECT DISTINCT usecase_title FROM UseCaseImportStaging
+WHERE usecase_title IS NOT NULL; ERROR=None
+[2025-12-10T07:46:03.703745] STATUS=FAILURE SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id)
+SELECT uc.usecase_id, d.domain_id, s.subdomain_id, c.capability_id
+FROM UseCaseImportStaging i
+JOIN UseCase uc ON LOWER(TRIM(i.usecase_title)) = LOWER(TRIM(uc.usecase_title))
+LEFT JOIN Domain d ON LOWER(d.domain_name) LIKE '%' || LOWER(TRIM(i.domain_name)) || '%'
+LEFT JOIN SubDomain s ON LOWER(s.subdomain_name) LIKE '%' || LOWER(TRIM(i.subdomain_name)) || '%'
+LEFT JOIN Capability c ON LOWER(c.capability_name) LIKE '%' || LOWER(TRIM(i.capability_name)) || '%'
+WHERE c.capability_id IS NOT NULL; ERROR=(sqlite3.IntegrityError) NOT NULL constraint failed: UseCaseCapabilities.domain_id
+[SQL: INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id)
+SELECT uc.usecase_id, d.domain_id, s.subdomain_id, c.capability_id
+FROM UseCaseImportStaging i
+JOIN UseCase uc ON LOWER(TRIM(i.usecase_title)) = LOWER(TRIM(uc.usecase_title))
+LEFT JOIN Domain d ON LOWER(d.domain_name) LIKE '%' || LOWER(TRIM(i.domain_name)) || '%'
+LEFT JOIN SubDomain s ON LOWER(s.subdomain_name) LIKE '%' || LOWER(TRIM(i.subdomain_name)) || '%'
+LEFT JOIN Capability c ON LOWER(c.capability_name) LIKE '%' || LOWER(TRIM(i.capability_name)) || '%'
+WHERE c.capability_id IS NOT NULL;]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2025-12-10T07:47:24.824445] STATUS=FAILURE SQL=INSERT OR IGNORE INTO Domain (domain_name, domain_description)
+VALUES ('Uncategorized', 'Placeholder domain for use cases with unspecified or unmatched domain names.'); ERROR=(sqlite3.OperationalError) table Domain has no column named domain_description
+[SQL: INSERT OR IGNORE INTO Domain (domain_name, domain_description)
+VALUES ('Uncategorized', 'Placeholder domain for use cases with unspecified or unmatched domain names.');]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T07:47:45.629991] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO Domain (domain_name)
+VALUES ('Uncategorized'); ERROR=None
+[2025-12-10T07:48:15.576422] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id)
+SELECT uc.usecase_id,
+       COALESCE(d.domain_id, (SELECT domain_id FROM Domain WHERE domain_name = 'Uncategorized')) AS domain_id,
+       s.subdomain_id,
+       c.capability_id
+FROM UseCaseImportStaging i
+JOIN UseCase uc ON LOWER(TRIM(i.usecase_title)) = LOWER(TRIM(uc.usecase_title))
+LEFT JOIN Domain d ON LOWER(d.domain_name) LIKE '%' || LOWER(TRIM(i.domain_name)) || '%'
+LEFT JOIN SubDomain s ON LOWER(s.subdomain_name) LIKE '%' || LOWER(TRIM(i.subdomain_name)) || '%'
+LEFT JOIN Capability c ON LOWER(c.capability_name) LIKE '%' || LOWER(TRIM(i.capability_name)) || '%'
+WHERE c.capability_id IS NOT NULL; ERROR=None
+[2025-12-10T07:56:40.635178] STATUS=SUCCESS SQL=DELETE FROM UseCaseCapabilities; ERROR=None
+[2025-12-10T07:56:43.715225] STATUS=SUCCESS SQL=DELETE FROM UseCase; ERROR=None
+[2025-12-10T07:56:46.380401] STATUS=SUCCESS SQL=DELETE FROM UseCaseImportStaging; ERROR=None
+[2025-12-10T07:59:46.364665] STATUS=SUCCESS SQL=INSERT INTO UseCaseImportStaging (usecase_title, domain_name, capability_name)
+VALUES
+('Innovation at Scale', 'Applications', 'Containerization'),
+('Innovation at Scale', 'Applications', 'Reference Architecture'),
+('Innovation at Scale', 'Applications', 'Virtualized Machines'),
+('Innovation at Scale', 'Applications', 'Design Patterns'),
+('Innovation at Scale', 'Applications', 'Modern Coding Practices'),
+('Innovation at Scale', 'Innovation', 'Customer Discovery'),
+('Innovation at Scale', 'Innovation', 'Employee Discovery'),
+('Innovation at Scale', 'Innovation', 'Idea Incubation'),
+('Innovation at Scale', 'Innovation', 'Hack-a-thon'),
+('Innovation at Scale', 'Innovation', 'Acceleration'),
+('Innovation at Scale', 'Innovation', 'Design Thinking / Lean'),
+('Innovation at Scale', 'Innovation', 'Radical Innovation'),
+('Innovation at Scale', 'Innovation', 'Feedback Loop'),
+('Innovation at Scale', 'Innovation', 'Start-up Evaluation'),
+('Innovation at Scale', 'Innovation', 'Incubation Mentorship'),
+('Innovation at Scale', 'Innovation', 'Self-branded Incubation'),
+('Innovation at Scale', 'Innovation', 'Managed Services'),
+('Innovation at Scale', 'Innovation', 'Optimized Development'),
+('Innovation at Scale', 'Innovation', 'Structured R&D'),
+('Innovation at Scale', 'DevOps', 'Automation Framework'),
+('Innovation at Scale', 'DevOps', 'Core Infrastructure Automation'),
+('Innovation at Scale', 'DevOps', 'Infrastructure Patterns'),
+('Innovation at Scale', 'DevOps', 'Workflow Automation'),
+('Innovation at Scale', 'DevOps', 'Self-service'); ERROR=None
+[2025-12-10T08:01:30.121433] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO UseCase (usecase_title)
+SELECT DISTINCT usecase_title FROM UseCaseImportStaging
+WHERE usecase_title = 'Innovation at Scale'; ERROR=None
+[2025-12-10T08:02:04.123841] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id)
+SELECT uc.usecase_id,
+       COALESCE(d.domain_id, (SELECT domain_id FROM Domain WHERE domain_name = 'Uncategorized')) AS domain_id,
+       s.subdomain_id,
+       c.capability_id
+FROM UseCaseImportStaging i
+JOIN UseCase uc ON LOWER(TRIM(i.usecase_title)) = LOWER(TRIM(uc.usecase_title))
+LEFT JOIN Domain d ON LOWER(d.domain_name) LIKE '%' || LOWER(TRIM(i.domain_name)) || '%'
+LEFT JOIN SubDomain s ON LOWER(s.subdomain_name) LIKE '%' || LOWER(TRIM(i.subdomain_name)) || '%'
+LEFT JOIN Capability c ON LOWER(c.capability_name) LIKE '%' || LOWER(TRIM(i.capability_name)) || '%'
+WHERE i.usecase_title = 'Innovation at Scale' AND c.capability_id IS NOT NULL; ERROR=None
+[2025-12-10T08:12:23.539074] STATUS=SUCCESS SQL=ALTER TABLE UseCaseCapabilities ADD COLUMN capability_role TEXT CHECK(capability_role IN ('Critical', 'Enabling', 'Enhancing')); ERROR=None
+[2025-12-10T09:41:19.143917] STATUS=FAILURE SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Business Continuity & Disaster Recovery') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- Critical
+  SELECT 'Security' AS domain_name, 'Business Continuity' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Security','Risk Management','Critical'
+  UNION ALL SELECT 'Data','Data Protection','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Governance, Risk & Compliance','Critical'
+  UNION ALL SELECT 'Infrastructure','Backup & Recovery Management','Critical'
+  UNION ALL SELECT 'Infrastructure','Incident & Problem Management','Critical'
+
+  -- Enabling
+  UNION ALL SELECT 'Security','Vulnerability Management','Enabling'
+  UNION ALL SELECT 'Infrastructure','Monitoring & Event Management','Enabling'
+  UNION ALL SELECT 'Data','Data Classification','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','KPI & Metrics','Enabling'
+  UNION ALL SELECT 'Cloud & Platform','Hybrid Cloud Integration','Enabling'
+  UNION ALL SELECT 'Applications','Application Dependency Mapping','Enabling'
+
+  -- Enhancing
+  UNION ALL SELECT 'Strategy & Governance','Continuous Improvement Framework','Enhancing'
+  UNION ALL SELECT 'Infrastructure','Capacity Planning','Enhancing'
+  UNION ALL SELECT 'Security','Security Information and Event Management (SIEM)','Enhancing'
+  UNION ALL SELECT 'Data','Data Monitoring Platform','Enhancing'
+  UNION ALL SELECT 'Cloud & Platform','Cloud Optimization','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id; ERROR=(sqlite3.IntegrityError) NOT NULL constraint failed: UseCaseCapabilities.usecase_id
+[SQL: INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Business Continuity & Disaster Recovery') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- Critical
+  SELECT 'Security' AS domain_name, 'Business Continuity' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Security','Risk Management','Critical'
+  UNION ALL SELECT 'Data','Data Protection','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Governance, Risk & Compliance','Critical'
+  UNION ALL SELECT 'Infrastructure','Backup & Recovery Management','Critical'
+  UNION ALL SELECT 'Infrastructure','Incident & Problem Management','Critical'
+
+  -- Enabling
+  UNION ALL SELECT 'Security','Vulnerability Management','Enabling'
+  UNION ALL SELECT 'Infrastructure','Monitoring & Event Management','Enabling'
+  UNION ALL SELECT 'Data','Data Classification','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','KPI & Metrics','Enabling'
+  UNION ALL SELECT 'Cloud & Platform','Hybrid Cloud Integration','Enabling'
+  UNION ALL SELECT 'Applications','Application Dependency Mapping','Enabling'
+
+  -- Enhancing
+  UNION ALL SELECT 'Strategy & Governance','Continuous Improvement Framework','Enhancing'
+  UNION ALL SELECT 'Infrastructure','Capacity Planning','Enhancing'
+  UNION ALL SELECT 'Security','Security Information and Event Management (SIEM)','Enhancing'
+  UNION ALL SELECT 'Data','Data Monitoring Platform','Enhancing'
+  UNION ALL SELECT 'Cloud & Platform','Cloud Optimization','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id;]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2025-12-10T09:42:02.671378] STATUS=SUCCESS SQL=INSERT OR IGNORE INTO UseCase (usecase_title) VALUES
+('Business Continuity & Disaster Recovery'),
+('Hybrid IT/Cloud Cost Optimization and Financial Operations'),
+('Innovation at Scale'),
+('Data Governance'),
+('Sustainable IT'),
+('SOCI Assessment'),
+('Edge & Cloud Modernization'),
+('Private Cloud'),
+('Zero Trust'),
+('Application Modernization & Migration'),
+('Shared Responsibility Model'),
+('Distributed Cloud Management & Orchestration'),
+('IT & OT Convergence'),
+('Management of Change'),
+('Cloud Engineering'),
+('Health Intelligence & Insights'); ERROR=None
+[2025-12-10T09:42:36.299268] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Business Continuity & Disaster Recovery') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- Critical
+  SELECT 'Security' AS domain_name, 'Business Continuity' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Security','Risk Management','Critical'
+  UNION ALL SELECT 'Data','Data Protection','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Governance, Risk & Compliance','Critical'
+  UNION ALL SELECT 'Infrastructure','Backup & Recovery Management','Critical'
+  UNION ALL SELECT 'Infrastructure','Incident & Problem Management','Critical'
+
+  -- Enabling
+  UNION ALL SELECT 'Security','Vulnerability Management','Enabling'
+  UNION ALL SELECT 'Infrastructure','Monitoring & Event Management','Enabling'
+  UNION ALL SELECT 'Data','Data Classification','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','KPI & Metrics','Enabling'
+  UNION ALL SELECT 'Cloud & Platform','Hybrid Cloud Integration','Enabling'
+  UNION ALL SELECT 'Applications','Application Dependency Mapping','Enabling'
+
+  -- Enhancing
+  UNION ALL SELECT 'Strategy & Governance','Continuous Improvement Framework','Enhancing'
+  UNION ALL SELECT 'Infrastructure','Capacity Planning','Enhancing'
+  UNION ALL SELECT 'Security','Security Information and Event Management (SIEM)','Enhancing'
+  UNION ALL SELECT 'Data','Data Monitoring Platform','Enhancing'
+  UNION ALL SELECT 'Cloud & Platform','Cloud Optimization','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id; ERROR=None
+[2025-12-10T09:49:31.437978] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Business Continuity & Disaster Recovery') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- 🔴 Critical Capabilities
+  SELECT 'Data' AS domain_name, 'Backup & Disaster Recovery' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Data','High Availability','Critical'
+  UNION ALL SELECT 'Security','Risk Management','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Risk Management','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Governance, Risk, and Compliance','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Processes & Procedures','Critical'
+
+  -- 🟡 Enabling Capabilities
+  UNION ALL SELECT 'Data','Data Quality','Enabling'
+  UNION ALL SELECT 'Data','Meta Data Management','Enabling'
+  UNION ALL SELECT 'Security','Information Security Management','Enabling'
+  UNION ALL SELECT 'Security','Service Mgmt.','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','KPIs & Metrics','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','Monitoring','Enabling'
+
+  -- 🟢 Enhancing Capabilities
+  UNION ALL SELECT 'Strategy & Governance','Continuous Improvement Framework','Enhancing'
+  UNION ALL SELECT 'Data','Data Monitoring Platform','Enhancing'
+  UNION ALL SELECT 'Data','Data Performance Management  ','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Logging','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Workflow Automation','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id; ERROR=None
+[2025-12-10T09:50:33.555508] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Hybrid IT/Cloud Cost Optimization and Financial Operations') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- 🔴 Critical
+  SELECT 'Strategy & Governance' AS domain_name, 'KPIs & Metrics' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Strategy & Governance','Governance, Risk, and Compliance','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Processes & Procedures','Critical'
+  UNION ALL SELECT 'Data','Data Strategy','Critical'
+  UNION ALL SELECT 'Data','Meta Data Management','Critical'
+  UNION ALL SELECT 'Security','Risk Management','Critical'
+
+  -- 🟡 Enabling
+  UNION ALL SELECT 'Data','Data Quality','Enabling'
+  UNION ALL SELECT 'Data','Data Monitoring Platform','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','Continuous Improvement Framework','Enabling'
+  UNION ALL SELECT 'Security','Information Security Management','Enabling'
+  UNION ALL SELECT 'Operations','Monitoring','Enabling'
+  UNION ALL SELECT 'Applications','Integration','Enabling'
+
+  -- 🟢 Enhancing
+  UNION ALL SELECT 'Strategy & Governance','Workflow Automation','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Logging','Enhancing'
+  UNION ALL SELECT 'Data','Data Performance Management  ','Enhancing'
+  UNION ALL SELECT 'Applications','Innovation','Enhancing'
+  UNION ALL SELECT 'Operations','Optimization','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id; ERROR=None
+[2025-12-10T23:17:10.120186] STATUS=SUCCESS SQL=DELETE FROM UseCaseCapabilities; ERROR=None
+[2025-12-10T23:17:38.035188] STATUS=SUCCESS SQL=DELETE FROM sqlite_sequence WHERE name='UseCaseCapabilities'; ERROR=None
+[2025-12-10T23:27:57.732522] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Innovation at Scale') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- Critical
+  SELECT 'Applications' AS domain_name, 'Culture' AS subdomain_name, 'Innovation' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Applications','Culture','Staffing (Skill Modeling/Inventory)','Critical'
+  UNION ALL SELECT 'Data','Processing & Analytics','Data Science','Critical'
+  UNION ALL SELECT 'Data','Processing & Analytics','Streaming, Predictive and Prescriptive Analytics','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Processes & Procedures','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','KPIs & Metrics','Critical'
+  UNION ALL SELECT 'People','Culture','Transformation Mindset','Critical'
+
+  -- Enabling
+  UNION ALL SELECT 'Data','Governance','Data Strategy ','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Quality','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Governance Organization','Enabling'
+  UNION ALL SELECT 'Data','Processing & Analytics','MLOps','Enabling'
+  UNION ALL SELECT 'Data','Processing & Analytics','Data Sourcing & Curation','Enabling'
+  UNION ALL SELECT 'Innovation','Culture of Continuous Improvement','Innovation Feedback Loop','Enabling'
+  UNION ALL SELECT 'Innovation','Entrepreneurial Ecosystem','Start-up Engagement through Entrepreneurial Managed Services','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Policy','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Monitoring','Enabling'
+
+  -- Enhancing
+  UNION ALL SELECT 'Data','Processing & Analytics','Technology Adoption and Utilization','Enhancing'
+  UNION ALL SELECT 'Data','Processing & Analytics','Data Monitoring Platform','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Workflow Automation','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Logging','Enhancing'
+  UNION ALL SELECT 'People','Culture','Leadership','Enhancing'
+  UNION ALL SELECT 'People','Culture','Diversity, Equity & inclusion','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON TRIM(LOWER(s.subdomain_name)) = TRIM(LOWER(v.subdomain_name)) AND s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id; ERROR=None
+[2025-12-10T23:32:37.577209] STATUS=SUCCESS SQL=UPDATE UseCase
+SET usecase_description = 'Establish enterprise-wide accountability and control of data assets through clearly defined ownership, quality, compliance, and stewardship practices.'
+WHERE usecase_title = 'Data Governance'; ERROR=None
+[2025-12-10T23:32:41.119890] STATUS=FAILURE SQL=INSERT INTO UseCaseDescription (usecase_id, description)
+SELECT usecase_id,
+       'The Data Governance use case ensures that data is managed as a strategic asset, with defined standards for quality, ownership, access, and compliance. It aligns business and IT functions to enforce consistent data policies, improve regulatory readiness, and enhance analytics reliability across the organization.'
+FROM UseCase
+WHERE usecase_title = 'Data Governance'; ERROR=(sqlite3.OperationalError) no such table: UseCaseDescription
+[SQL: INSERT INTO UseCaseDescription (usecase_id, description)
+SELECT usecase_id,
+       'The Data Governance use case ensures that data is managed as a strategic asset, with defined standards for quality, ownership, access, and compliance. It aligns business and IT functions to enforce consistent data policies, improve regulatory readiness, and enhance analytics reliability across the organization.'
+FROM UseCase
+WHERE usecase_title = 'Data Governance';]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T23:33:50.575333] STATUS=SUCCESS SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Data Governance') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- Critical
+  SELECT 'Data' AS domain_name, 'Governance' AS subdomain_name, 'Data Governance Organization' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Data','Governance','Data Quality','Critical'
+  UNION ALL SELECT 'Data','Governance','Data Strategy','Critical'
+  UNION ALL SELECT 'Data','Governance','Data Standards','Critical'
+  UNION ALL SELECT 'Data','Governance','Stewardship','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Policy','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Processes & Procedures','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Governance, Risk, and Compliance','Critical'
+  UNION ALL SELECT 'Security','Data Protection','Risk Management','Critical'
+
+  -- Enabling
+  UNION ALL SELECT 'Data','Governance','Meta Data Management','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Access (Rights)','Enabling'
+  UNION ALL SELECT 'Data','Governance','Regulatory Compliance','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Life Cycle Management','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Encryption','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','KPIs & Metrics','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Monitoring','Enabling'
+  UNION ALL SELECT 'Security','Data Protection','Information Security Management','Enabling'
+  UNION ALL SELECT 'Security','Data Protection','Privacy','Enabling'
+
+  -- Enhancing
+  UNION ALL SELECT 'Data','Processing & Analytics','Technology Adoption and Utilization','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Data Monitoring Platform','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Data Performance Management','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Continuous Improvement Framework','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Workflow Automation','Enhancing'
+  UNION ALL SELECT 'People','Culture','Training & Awareness','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON TRIM(LOWER(s.subdomain_name)) = TRIM(LOWER(v.subdomain_name)) AND s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id; ERROR=None
+[2025-12-10T23:35:05.813731] STATUS=SUCCESS SQL=UPDATE UseCase
+SET usecase_description = 'Embed sustainability principles across IT infrastructure, operations, and governance to reduce environmental impact, optimize resource utilization, and support enterprise ESG objectives.'
+WHERE usecase_title = 'Sustainable IT'; ERROR=None
+[2025-12-10T23:35:10.029628] STATUS=FAILURE SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Sustainable IT') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- Critical
+  SELECT 'Strategy & Governance','Structure & Standards','Policy','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Processes & Procedures','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Governance, Risk, and Compliance','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','KPIs & Metrics','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Optimization','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Capacity Planning','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Monitoring','Critical'
+  UNION ALL SELECT 'Data','Governance','Data Strategy','Critical'
+  UNION ALL SELECT 'Security','Data Protection','Risk Management','Critical'
+
+  -- Enabling
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Continuous Improvement Framework','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Quality','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Monitoring Platform','Enabling'
+  UNION ALL SELECT 'Data','Governance','Regulatory Compliance','Enabling'
+  UNION ALL SELECT 'Operations','Resource Management','Service Mgmt.','Enabling'
+  UNION ALL SELECT 'Operations','Resource Management','Workflow Automation','Enabling'
+  UNION ALL SELECT 'People','Culture','Training & Awareness','Enabling'
+
+  -- Enhancing
+  UNION ALL SELECT 'Data','Processing & Analytics','Data Performance Management','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Meta Data Management','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Data Life Cycle Management','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Logging','Enhancing'
+  UNION ALL SELECT 'People','Culture','Leadership','Enhancing'
+  UNION ALL SELECT 'People','Culture','Transformation Mindset','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON TRIM(LOWER(s.subdomain_name)) = TRIM(LOWER(v.subdomain_name)) AND s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id; ERROR=(sqlite3.OperationalError) no such column: v.role
+[SQL: INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Sustainable IT') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  -- Critical
+  SELECT 'Strategy & Governance','Structure & Standards','Policy','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Processes & Procedures','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Governance, Risk, and Compliance','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','KPIs & Metrics','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Optimization','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Capacity Planning','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Monitoring','Critical'
+  UNION ALL SELECT 'Data','Governance','Data Strategy','Critical'
+  UNION ALL SELECT 'Security','Data Protection','Risk Management','Critical'
+
+  -- Enabling
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Continuous Improvement Framework','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Quality','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Monitoring Platform','Enabling'
+  UNION ALL SELECT 'Data','Governance','Regulatory Compliance','Enabling'
+  UNION ALL SELECT 'Operations','Resource Management','Service Mgmt.','Enabling'
+  UNION ALL SELECT 'Operations','Resource Management','Workflow Automation','Enabling'
+  UNION ALL SELECT 'People','Culture','Training & Awareness','Enabling'
+
+  -- Enhancing
+  UNION ALL SELECT 'Data','Processing & Analytics','Data Performance Management','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Meta Data Management','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Data Life Cycle Management','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Logging','Enhancing'
+  UNION ALL SELECT 'People','Culture','Leadership','Enhancing'
+  UNION ALL SELECT 'People','Culture','Transformation Mindset','Enhancing'
+) AS v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON TRIM(LOWER(s.subdomain_name)) = TRIM(LOWER(v.subdomain_name)) AND s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id;]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-10T23:36:38.538344] STATUS=FAILURE SQL=INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Sustainable IT') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  SELECT 'Strategy & Governance' AS domain_name, 'Structure & Standards' AS subdomain_name, 'Policy' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Processes & Procedures','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Governance, Risk, and Compliance','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','KPIs & Metrics','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Optimization','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Capacity Planning','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Monitoring','Critical'
+  UNION ALL SELECT 'Data','Governance','Data Strategy','Critical'
+  UNION ALL SELECT 'Security','Data Protection','Risk Management','Critical'
+
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Continuous Improvement Framework','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Quality','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Monitoring Platform','Enabling'
+  UNION ALL SELECT 'Data','Governance','Regulatory Compliance','Enabling'
+  UNION ALL SELECT 'Operations','Resource Management','Service Mgmt.','Enabling'
+  UNION ALL SELECT 'Operations','Resource Management','Workflow Automation','Enabling'
+  UNION ALL SELECT 'People','Culture','Training & Awareness','Enabling'
+
+  UNION ALL SELECT 'Data','Processing & Analytics','Data Performance Management','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Meta Data Management','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Data Life Cycle Management','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Logging','Enhancing'
+  UNION ALL SELECT 'People','Culture','Leadership','Enhancing'
+  UNION ALL SELECT 'People','Culture','Transformation Mindset','Enhancing'
+) AS v(domain_name, subdomain_name, capability_name, role)
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON TRIM(LOWER(s.subdomain_name)) = TRIM(LOWER(v.subdomain_name)) AND s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id; ERROR=(sqlite3.OperationalError) near "(": syntax error
+[SQL: INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Sustainable IT') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM (
+  SELECT 'Strategy & Governance' AS domain_name, 'Structure & Standards' AS subdomain_name, 'Policy' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Processes & Procedures','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Governance, Risk, and Compliance','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','KPIs & Metrics','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Optimization','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Capacity Planning','Critical'
+  UNION ALL SELECT 'Operations','Resource Management','Monitoring','Critical'
+  UNION ALL SELECT 'Data','Governance','Data Strategy','Critical'
+  UNION ALL SELECT 'Security','Data Protection','Risk Management','Critical'
+
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Continuous Improvement Framework','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Quality','Enabling'
+  UNION ALL SELECT 'Data','Governance','Data Monitoring Platform','Enabling'
+  UNION ALL SELECT 'Data','Governance','Regulatory Compliance','Enabling'
+  UNION ALL SELECT 'Operations','Resource Management','Service Mgmt.','Enabling'
+  UNION ALL SELECT 'Operations','Resource Management','Workflow Automation','Enabling'
+  UNION ALL SELECT 'People','Culture','Training & Awareness','Enabling'
+
+  UNION ALL SELECT 'Data','Processing & Analytics','Data Performance Management','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Meta Data Management','Enhancing'
+  UNION ALL SELECT 'Data','Governance','Data Life Cycle Management','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Logging','Enhancing'
+  UNION ALL SELECT 'People','Culture','Leadership','Enhancing'
+  UNION ALL SELECT 'People','Culture','Transformation Mindset','Enhancing'
+) AS v(domain_name, subdomain_name, capability_name, role)
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON TRIM(LOWER(s.subdomain_name)) = TRIM(LOWER(v.subdomain_name)) AND s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id;]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[2025-12-11T00:23:23.956258] STATUS=SUCCESS SQL=WITH v AS (
+  -- Critical
+  SELECT 'Strategy & Governance' AS domain_name, 'Structure & Standards' AS subdomain_name, 'Policy' AS capability_name, 'Critical' AS role
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Processes & Procedures','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','KPIs & Metrics','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Monitoring','Critical'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Risk Management','Critical'
+  UNION ALL SELECT 'Operations','Service Operations','Supplier Management','Critical'
+
+  -- Enabling
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Workflow Automation','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Logging','Enabling'
+  UNION ALL SELECT 'Strategy & Governance','Structure & Standards','Resource and Policy Management','Enabling'
+  UNION ALL SELECT 'People','Culture','People Performance Management','Enabling'
+  UNION ALL SELECT 'Security','Governance, Risk, and Compliance','Risk Management','Enabling'
+  UNION ALL SELECT 'Security','Governance, Risk, and Compliance','Service Mgmt.','Enabling'
+
+  -- Enhancing
+  UNION ALL SELECT 'People','Culture','Leadership','Enhancing'
+  UNION ALL SELECT 'People','Culture','Transformation Mindset','Enhancing'
+  UNION ALL SELECT 'People','Culture','Diversity, Equity & inclusion','Enhancing'
+  UNION ALL SELECT 'Strategy & Governance','Oversight','Workflow Automation','Enhancing'
+)
+INSERT INTO UseCaseCapabilities (usecase_id, domain_id, subdomain_id, capability_id, capability_role)
+SELECT
+  (SELECT usecase_id FROM UseCase WHERE usecase_title = 'Sustainable IT') AS usecase_id,
+  d.domain_id,
+  s.subdomain_id,
+  c.capability_id,
+  v.role
+FROM v
+JOIN Domain d ON TRIM(LOWER(d.domain_name)) = TRIM(LOWER(v.domain_name))
+JOIN SubDomain s ON TRIM(LOWER(s.subdomain_name)) = TRIM(LOWER(v.subdomain_name)) AND s.domain_id = d.domain_id
+JOIN Capability c ON TRIM(LOWER(c.capability_name)) = TRIM(LOWER(v.capability_name))
+  AND c.subdomain_id = s.subdomain_id ERROR=None

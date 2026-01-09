@@ -1,0 +1,8 @@
+Prompt:
+Develop a new use case titled: [Use Case Name].
+	1.	Add the use case and a concise professional description to the UseCase table.
+	2.	Identify and insert the Critical, Enabling, and Enhancing capabilities for this use case based only on data in the Master28 table and current domain/subdomain/capability relationships.
+	3.	Each capability added to the UseCaseCapabilities table should include the usecase_id, domain_id, subdomain_id, capability_id, and appropriate capability role (Critical, Enabling, or Enhancing).
+	4.	Do not infer or create new domains, subdomains, or capabilities. Only use what currently exists in the database.
+	5.	Do not show SQL unless a decision or choice is required.
+	6.	After inserting, validate the use case record and its related capabilities for completeness and integrity.
